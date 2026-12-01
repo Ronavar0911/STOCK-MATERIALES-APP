@@ -590,6 +590,24 @@ svg.stk g:hover rect.sg{opacity:.85}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 
+/* v0.25 Mi RQ */
+.rqfull{position:fixed;inset:0;z-index:45;background:var(--bg);overflow:auto}
+.rqin{max-width:1500px;margin:0 auto;padding:14px}
+.rqtop{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--grad);color:#fff;border-radius:var(--r-lg);padding:12px 16px;margin-bottom:12px;box-shadow:var(--sh-card)}
+.rqtop>div{flex:1;min-width:220px}.rqtop small{display:block;font-size:11px;letter-spacing:.08em;opacity:.85;font-weight:600}.rqtop>div b{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.rqtop .btn2{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.38);color:#fff}.rqtop .btn2.pri{background:#fff;color:var(--hfe-navy);border-color:#fff}
+.rqtop .btn2[disabled]{opacity:.5;cursor:not-allowed}
+.rqst{background:#fff;color:var(--fg);border-radius:99px;padding:5px 14px;font-size:13px}.rqst .r,.rqo .r{color:var(--bad)}.rqst .g{color:var(--ok)}
+.rqhead{display:grid;grid-template-columns:1.2fr 1.2fr 1.6fr .7fr .7fr .8fr;gap:10px 12px;align-items:end}
+@media(max-width:1000px){.rqhead{grid-template-columns:1fr 1fr}.rqhead .w2{grid-column:1/-1}}
+.rqhead input,.rqhead select{height:34px;width:100%;box-sizing:border-box;background:var(--bg)}
+.rqfull .bad{border-color:var(--bad)!important;background:color-mix(in srgb,var(--bad) 7%,#fff)!important;box-shadow:inset 0 0 0 1px var(--bad)}
+.rqgw{max-height:none}.rqt td{height:auto;padding:4px 6px;vertical-align:middle}.rqt td input,.rqt td select{height:28px;padding:2px 6px;font-size:12px;background:#fff;box-sizing:border-box;width:100%}
+.rqt td.rqm{white-space:normal;min-width:220px;max-width:300px;font-size:12px}.rqt thead th{cursor:default}
+.rqtp{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--bd);border-left:4px solid var(--bd);border-radius:8px;padding:8px 12px;margin-bottom:8px}
+.rqtp.ok{border-left-color:var(--ok)}.rqtp.no{border-left-color:var(--bad)}.rqtp b{display:block}.rqtp small{color:var(--mut);font-size:12px}.rqtp .btn2{cursor:pointer;width:auto}
+.rqo{display:flex;flex-direction:column;gap:2px;border:1px solid var(--bd);border-left:4px solid var(--ac);border-radius:8px;padding:8px 12px;margin-bottom:8px}.rqo b{font-size:13px;word-break:break-all}.rqo span{color:var(--mut);font-size:12px}
+table.cart select{padding:2px 4px;font-size:12px}
 .sheet{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--bg);z-index:41;border-left:1px solid var(--bd);overflow-y:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(20px + env(safe-area-inset-bottom,0px))}
 .sheet .card{margin-bottom:10px}
 .sheet .top{display:grid;grid-template-columns:1fr auto;gap:10px;border-top:3px solid var(--ac)}
@@ -624,7 +642,7 @@ svg.stk g:hover rect.sg{opacity:.85}
   <header class="hd">
     <div class="lg0" role="img" aria-label="Hortifrut"></div>
     <div style="min-width:0"><h1>Stock de materiales</h1><div class="sub" id="tSrc"></div></div>
-    <div class="act"><button class="btn2" id="btnCart" type="button">Carrito<span class="n">0</span></button><button class="btn2" id="btnLoad" type="button">Cargar Excel</button><button class="btn2 pri" id="btnSave" type="button" hidden>Guardar para el equipo</button><input type="file" id="fileIn" accept=".xlsx,.xlsm" hidden></div>
+    <div class="act"><button class="btn2" id="btnCart" type="button">Mi RQ<span class="n">0</span></button><button class="btn2" id="btnLoad" type="button">Cargar Excel</button><button class="btn2 pri" id="btnSave" type="button" hidden>Guardar para el equipo</button><input type="file" id="fileIn" accept=".xlsx,.xlsm" hidden></div>
   </header>
   <nav class="tabs" role="tablist">
     <button role="tab" data-tab="stock" id="tab-stock">Almacenes<span class="n" id="n-stock"></span></button>
@@ -649,6 +667,7 @@ svg.stk g:hover rect.sg{opacity:.85}
 <div id="app"></div>
 <script id="data" type="application/json" data-remote="../data/APP_STOCK_MATERIALES.xlsx">{"meta":{"generado":"2026-10-04","inicio_temporada":"2026-06-29","temporada":"2026/2027","fuente":"Sin datos cargados","params":{"MesesMin":2,"MesesMax":4,"FactorPico":3}},"tab":{"cols":["Material","Descripcion","UM","Grupo_articulos","Estado","Tipo_demanda","Stock","Valor_stock","Minimo","Maximo","Minimo_sugerido","Minimo_manual","Cobertura_meses","Cant_sugerida_pedir","Pend_sin_OC","Pend_en_transito","Ultima_solped","Cons_temporada_actual","Entradas_temporada_actual","Prom_mensual_ajustado","Prom_mensual_simple","Meses_con_consumo","Temporadas_con_consumo","Cons_2023_2024","Cons_2024_2025","Cons_2025_2026","Pico_pct","Pct_proyecto","Ultimo_consumo","Reservado_OM01","Reservado_OM03","Reservado_otros","Almacenes_con_stock","Precio_unit"],"dict":{},"rows":[]},"sp":{"cols":["Fecha de solicitud","Solicitud de pedido","Pos.solicitud pedido","Material","Texto breve","Cantidad solicitada","Unidad de medida","Cantidad pedida","Pedido","Fecha orden compra","Nombre de proveedor","Cant_recibida","Fecha_recepcion","Pendiente_llegar","Estado","Dias_desde_solicitud","Solicitante","Valor total","Moneda"],"dict":{},"rows":[]},"mv":{"cols":["Fe.contabilización","Clase de movimiento","Tipo_movimiento","Grupo","Material","Texto breve de material","Ctd.en UM entrada","Consumo_neto","Un.medida de entrada","Almacén","Dest.mercancía","Nombre del usuario","Referencia","Pedido","Clase_OT","Impte.mon.local","Costo_consumo"],"dict":{},"rows":[]},"res":{"cols":["Orden","Clase_OT","Texto_OT","Fecha_creacion_OT","Status_usuario_OT","Material","Texto breve de material","Reservado","Tomados","Pendiente_retirar","UM","Equipo","Equipo_denominacion","Equipo_riego","Ubicación técnica","Puesto de trabajo"],"dict":{},"rows":[]},"ot":{"cols":["Orden","Clase de orden","Texto breve","Fecha de creación","Equipo","Denominación de objeto técnico","Ubicación técnica","Denominación de la ubicación técnica","Status de usuario","Costes tot.reales","Pto.tbjo.responsable","Grupo planificación","Equipo_riego"],"dict":{},"rows":[]}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="fuente.js"></script>
 <script src="datos.js"></script>
 <script id="appjs">
@@ -869,7 +888,7 @@ function stockTable(){const q=SF.q.trim().toLowerCase();
     &&(!SF.tipo||t.Tipo_demanda===SF.tipo)&&(!SF.ot||z(t['Reservado_'+SF.ot])>0)&&inAlm(t)
     &&(!q||String(t.Material).toLowerCase().includes(q)||String(t.Descripcion||'').toLowerCase().includes(q)||String(t.Codigos_antiguos||'').toLowerCase().includes(q)));
   makeTable($('#stbl'),[
-    {k:'_cart',h:'Carrito',tip:'Agregar al carrito de compras',v:o=>CART.some(c=>c.cod===o.Material)?1:0,f:o=>cartBtn(o.Material)},
+    {k:'_cart',h:'RQ',tip:'Agregar a mi RQ',v:o=>CART.some(c=>c.cod===o.Material)?1:0,f:o=>cartBtn(o.Material)},
     {k:'Material',h:'Material',cls:'code',f:o=>esc(o.Material)+(o.Codigos_antiguos?`<div class="antes">antes: ${esc(o.Codigos_antiguos)}</div>`:'')+(oldHint(o.Material,1)?`<div>${oldHint(o.Material,1)}</div>`:'')},{k:'Descripcion',h:'Descripción',cls:'w',f:o=>`<span title="${esc(o.Descripcion)}">${esc(o.Descripcion)}</span>`},
     {k:'Estado',h:'Estado',f:o=>pill(o.Estado),v:o=>RANK[o.Estado]},{k:'UM',h:'UM'},
     {k:'Stock',h:'Stock',num:1,f:o=>num(o.Stock)},
@@ -1312,7 +1331,7 @@ function openSheet(mat){const t=D.byMat[mat];if(!t)return;const sh=$('#sheet');
   const sps=D.sp.filter(s=>s.Material===mat).sort((a,b)=>(b['Fecha de solicitud']||'').localeCompare(a['Fecha de solicitud']||'')).slice(0,8);
   const mvs=D.mv.filter(m=>m.Material===mat).slice(0,10);const rs=D.res.filter(r=>r.Material===mat&&z(r.Pendiente_retirar)>0).slice(0,8);
   const gasto=D.mv.filter(m=>m.Material===mat).reduce((a,m)=>a+z(m.Costo_consumo),0);
-  sh.innerHTML=`<div class="card top"><div><div class="mut" style="font-size:12px">${esc(mat)}${t.Codigos_antiguos?` <span class="og nod" title="Su stock, consumo y pedidos incluyen los del código antiguo (hoja EQUIVALENCIAS)">incluye ${esc(t.Codigos_antiguos)}</span>`:''} · ${esc(t.UM||'')} · ${t.Precio_unit?pen.format(t.Precio_unit)+' c/u':SINP}</div><div class="lh2">${esc(t.Descripcion||'')}</div><div class="bar">${pill(t.Estado)}${dem(t.Tipo_demanda)}</div></div><div><span class="shb"><button class="btn2" id="shcart" type="button" data-add="${esc(mat)}">${CART.some(c=>c.cod===mat)?'En el carrito ✓':'Agregar al carrito'}</button><button class="btn2" id="shx" type="button">Cerrar</button></span></div></div>
+  sh.innerHTML=`<div class="card top"><div><div class="mut" style="font-size:12px">${esc(mat)}${t.Codigos_antiguos?` <span class="og nod" title="Su stock, consumo y pedidos incluyen los del código antiguo (hoja EQUIVALENCIAS)">incluye ${esc(t.Codigos_antiguos)}</span>`:''} · ${esc(t.UM||'')} · ${t.Precio_unit?pen.format(t.Precio_unit)+' c/u':SINP}</div><div class="lh2">${esc(t.Descripcion||'')}</div><div class="bar">${pill(t.Estado)}${dem(t.Tipo_demanda)}</div></div><div><span class="shb"><button class="btn2" id="shcart" type="button" data-add="${esc(mat)}">${CART.some(c=>c.cod===mat)?'En mi RQ ✓':'Agregar a mi RQ'}</button><button class="btn2" id="shx" type="button">Cerrar</button></span></div></div>
   ${oldHint(mat)}
   <div class="card"><h2>Stock frente a mínimo y máximo</h2><div class="gauge"><div class="fill" style="width:${Math.min(100,z(t.Stock)/scale*100)}%"></div>
     ${z(t.Minimo)>0?`<div class="mk" style="left:${z(t.Minimo)/scale*100}%" title="Mínimo"></div><div class="mk" style="left:${Math.min(99.5,z(t.Maximo)/scale*100)}%;opacity:.45" title="Máximo"></div>`:''}</div>
@@ -1326,42 +1345,57 @@ function openSheet(mat){const t=D.byMat[mat];if(!t)return;const sh=$('#sheet');
   <div class="card"><h2>Reservas en OT pendientes</h2>${rs.length?`<div class="gw" style="max-height:none"><table class="mini"><thead><tr><th>Clase</th><th>Orden</th><th>OT</th><th class="n">Pend.</th></tr></thead><tbody>${rs.map(r=>`<tr><td>${clsPill(r.Clase_OT)}</td><td>${esc(r.Orden||'')}</td><td>${esc(r.Texto_OT||'')}</td><td class="n">${num(r.Pendiente_retirar)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="mut">Sin reservas pendientes.</div>'}</div>
   <div class="card"><h2>Últimos movimientos <small>temporada</small></h2>${mvs.length?`<div class="gw" style="max-height:none"><table class="mini"><thead><tr><th>Fecha</th><th>Tipo</th><th class="n">Cant.</th><th class="n">S/</th><th>Receptor</th></tr></thead><tbody>${mvs.map(m=>`<tr><td>${fdate(m['Fe.contabilización'])}</td><td>${esc(m.Tipo_movimiento)}</td><td class="n">${num(m['Ctd.en UM entrada'])}</td><td class="n">${money(m['Impte.mon.local'])}</td><td>${esc(m['Dest.mercancía']||'')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="mut">Sin movimientos esta temporada.</div>'}</div>`;
   sh.hidden=false;$('#scrim').hidden=false;$('#shx').focus();$('#shx').onclick=closeSheet;
-  $('#shcart').onclick=()=>{cartToggle(mat);$('#shcart').textContent=CART.some(c=>c.cod===mat)?'En el carrito ✓':'Agregar al carrito';};}
+  $('#shcart').onclick=()=>{cartToggle(mat);$('#shcart').textContent=CART.some(c=>c.cod===mat)?'En mi RQ ✓':'Agregar a mi RQ';};}
 function closeSheet(){const wasOpen=!$('#sheet').hidden;$('#sheet').hidden=true;$('#scrim').hidden=true;$('#sheet').setAttribute('aria-label','Ficha de material');if(wasOpen&&CURTAB==='stock'&&$('#stbl'))stockTable();}
 $('#scrim').onclick=closeSheet;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
 
 
-/* ================= carrito de compras ================= */
+/* ================= MI RQ (carrito → formato de requerimiento quincenal) — v0.25 ================= */
 const NUEVO='CREAR CÓDIGO';
-let CART=Array.isArray(store.carrito)?store.carrito:[];
-const cartSave=()=>{remember('carrito',CART);cartBadge();};
-const defQty=t=>{const q=z(t.Cant_sugerida_pedir)>0?z(t.Cant_sugerida_pedir):z(t.Minimo)>0?z(t.Minimo):1;return Math.round(q*100)/100;};
-function cartBtn(mat){const c=CART.find(x=>x.cod===mat);return c?`<button type="button" class="cb on" data-add="${esc(mat)}" title="En el carrito (${esc(num(c.qty))}). Toca para quitar">✓ ${esc(num(c.qty))}</button>`:`<button type="button" class="cb" data-add="${esc(mat)}" title="Agregar al carrito">+</button>`;}
-function cartToggle(mat){const i=CART.findIndex(c=>c.cod===mat);
-  if(i>=0)CART.splice(i,1);else{const t=D.byMat[mat];if(!t)return;CART.push({cod:mat,desc:t.Descripcion||'',um:t.UM||'',qty:defQty(t)});}
+const RQL={"sub": {"AYF": ["ADMINISTRACION", "ALMACEN", "COMPAMENTO Y COMEDORES", "CONTABILIDAD", "PLANILLAS", "TESORERIA"], "CYG": ["CONTROL Y GESTION", "TI"], "OPERACIONES_AGRICOLAS": ["SERVICIOS AGRICOLAS", "MAQUINARIA", "TRANSPORTE", "MANTENIMIENTO ELECTRICO CAMPO"], "PRODUCCION": ["APICULTURA", "I+D", "LABORATORIO", "PRODUCCION", "RIEGO", "RIEGO ELECTRICO", "SANIDAD"], "COSECHA": ["COSECHA", "PROYECCIONES AGRICOLAS"], "FOOD_SAFETY": ["FOOD SAFETY CAMPO", "FOOD SAFETY PACKING"], "CALIDAD": ["CALIDAD CAMPO", "CALIDAD PACKING"], "RECURSOS_HUMANOS": ["ADMINISTRACION DE PERSONAL", "BIENESTAR SOCIAL", "COMUNICACIONES", "EXPERIENCIA DEL COLABORADOR", "GESTION DEL TALENTO", "RECLUTAMIENTO", "SSO", "TOPICO", "SEGURIDAD PATRIMONIAL"], "OPERACIONES_INDUSTRIALES": ["CONTROL DE PRODUCCION Y MATERIALES", "DESPACHO Y PT", "MANTENIMIENTO", "PROCESO", "PROYECTOS", "RECEPCION Y PRE FRIO", "SANEAMIENTO"], "GERENCIA_GENERAL": ["GERENCIA GENRAL"]}, "srv": ["Labores agrícolas", "Recogida y destino final de residuos", "Fumigación", "Serv. Disposicion de residuos Organicos", "Disposición Residuos No Peligroso", "Servicios Breeding (Genetica)", "Servicio Contratista Cosecha", "Servicio Contratista Poda recolección", "Servicio Contratista Siembra", "Colmenas", "Servicio de Polinización", "Limpieza de estanques", "Mantención instalaciones", "Mantención/reparación oficinas o bodegas", "Servicios de mantención de pozos", "Mantencion de proyectos", "Mantención de vehiculos", "Mantención de maquinas", "Mantención de tractores", "Servicio de maniobra", "Mantención otros equipos", "Serv Mantenimiento de Caminos", "Arriendo de  bodega", "Arriendo de contenedores", "Arriendo de espacios fisicos", "Arriendo de instalacion/montaje contened", "Arriendo de  montacarga", "Arriendo de baños portatiles", "Arriendo de baños quimicos", "Arriendo de maquinaria", "Arriendo de  automoviles", "Arriendo de equipos", "Arriendo de  almacenamiento prod.congel.", "Traslado de baños quimicos", "Vigilancia", "Servicios de jardineria", "Servicio de luz", "Servicio de agua", "Servicio de gas", "Servicios Licencias de Variedades", "Correspondencia", "Servicio Correspondencia Nacional", "Servicio De Mensajeria Internacional", "Gastos de Internet y telefonia", "Servicios de Eventos", "Gastos de Vehiculos (Peaje,estacionam)", "Servicios de limpieza de fosas", "Limpieza de oficinas/bodegas", "Pintado de oficinas/bodegas", "Gastos Marketing Servicios", "Servicios de limpieza y desinfecciÃ³n de", "Control de plagas", "Servicio De Almacenaje De Archivo", "Disposición de residuos peligrosos", "Inspección y recarga extintores", "SOLPED Reasignacion de Gastos", "EPI´S Prevención", "Otros Servicios de Prevención", "Vigilancia de la Salud", "Compras de Activos Fijos", "Servicios de Activos Fijos", "Construcciones de Obra en Curso", "Fletes de Activos", "Analisis de agua", "Analisis fitopatologicos", "Analisis de nutrición", "Traslado/disposicion Residuos Organicos", "Servicios de Leasing", "Licencias De Software", "Comunicaciones Internet", "Comunicaciones Telefonia", "Comunicaciones Telefonia Celular", "Soporte a aplicaciones", "Servicio Mejora y mantención de software", "Cursos de capacitación", "Cursos para certificación", "Examenes de certificación", "Hosting", "Servicios de Infraestructura TI", "Servicios Housing", "Servicios de Impresoras", "Servicios profesionales TI", "Construcción de bodegas", "Construcción de invernaderos", "Construcción de pozos", "Construcción de Proyectos", "Construcción de sistemas de riego", "Otros Gastos de Personal", "Gastos de Seguros del Personal", "Servicio de agua purificada personal", "Servicio de gas lp para comedores", "Hotelerías", "Alimentación", "Agencia de viajes", "Viajes", "Servicios de analisis Colinesterasa", "Capacitación", "Atención Psicológica Telefónica", "Servicios de reclutamiento de personal", "Asesorias", "Servicios contables", "Servicios financieros", "Servicios Informatico de Reporte", "Servicios Honorarios", "Servicio de Traducción", "Correspondencia", "Notaria", "Asesorias Extranjeras", "Servicios de marketing", "Avisos publicitarios", "Copiado e Impresión", "Impresión Diplomas/Articulo Campañas Int", "Impuestos Vehiculares", "Auditorias financieras", "Auditorias tributarias", "Servicios Auditoria y Consultoria", "Asesoria Juridica o Legal", "Servicios legales", "Seguros (propiedad, plantas y equipos)", "Eventos", "Servicios Gastos de Aduana", "Seguros Vehiculos", "Transporte personas", "Transporte Proyectos", "Transporte frutas Distribución", "Transporte frutas Recolección", "Transporte exportación maritimo", "Transporte Exportación Aereo", "Transporte frutas entre plantas", "Transporte de cajas", "Transporte de equipos", "Transporte de fruta/hortalizas", "Servicios de Flete", "Transporte materiales", "Tranporte de maquinas", "Transporte Otros", "Membresia Codigo Trazabilidad", "Armado cajas", "Servicios a embalaje", "Pegado de etiquetas", "Fumigación", "Analisis Foliares, Suelo, Agua", "Certificaciones", "Inspecciones fitosanitarias", "Laboratorios", "Servicios de porteria y seguridad", "Servicios de vigilancia a distancia", "Servicios De GPS", "Servicio Auditoria Inocuidad", "Servicio de Certificaciones", "Servicios de Flete / Transfer service", "Fletes de Distribución", "Exportación Marítimo", "Fletes Exportación Aéreos", "Otros Servicios Generales", "Gastos de Aduana", "Gastos de Inspección SAG", "Gastos de envío (correspondencias)", "Otras Ventas/Otros Ingresos/Indem. Segur", "Donaciones"]}; /* subgerencias → áreas y denominaciones de servicio, tomadas del formato RQ (hojas AREAS y DATOS MAESTROS SRV) */
+const RQCAP={CAPEX:139,OPEX:471}; /* filas de la tabla RQ en cada formato */
+let RQ=(store.rq&&Array.isArray(store.rq.lines))?store.rq:{head:{},lines:[]};
+if(Array.isArray(store.carrito)&&store.carrito.length&&!RQ.lines.length)RQ.lines=store.carrito.map(c=>({cod:c.cod||'',txt:c.desc||'',um:c.um||'',qty:c.qty||1}));
+const CART=RQ.lines; /* mismo arreglo: la tabla de almacenes y la ficha usan CART */
+const rqNorm=l=>Object.assign({cod:'',txt:'',um:'',qty:1,tipo:'COMPRA',costo:RQ.head.costo||'OPEX',desc:'',comp:'',srv:'',motivo:'',link:''},l);
+CART.forEach((l,i)=>CART[i]=rqNorm(l));
+const rqToday=()=>isoD(new Date());
+(()=>{const h=RQ.head;if(h.wkDay!==rqToday()){h.wk=isoWeek(new Date());h.wkDay=rqToday();}if(!h.cod)h.cod='AGR';if(!h.costo)h.costo='OPEX';})();
+const cartSave=()=>{if(store.carrito)delete store.carrito;remember('rq',RQ);cartBadge();};
+const defQty=t=>Math.round(Math.max(0,z(t.Cant_sugerida_pedir))*100)/100; /* sin sugerido: 0, el jefe de área escribe la cantidad */
+function cartBtn(mat){const c=CART.find(x=>x.cod===mat);return c?`<button type="button" class="cb on" data-add="${esc(mat)}" title="En tu RQ (${esc(num(c.qty))}). Toca para quitar">✓ ${esc(num(c.qty))}</button>`:`<button type="button" class="cb" data-add="${esc(mat)}" title="Agregar a mi RQ">+</button>`;}
+function cartAdd(mat){if(CART.some(c=>c.cod===mat))return false;const t=D.byMat[mat];if(!t)return false;CART.push(rqNorm({cod:mat,txt:t.Descripcion||'',um:t.UM||'',qty:defQty(t)}));return true;}
+function cartToggle(mat){const i=CART.findIndex(c=>c.cod===mat);if(i>=0)CART.splice(i,1);else cartAdd(mat);
   cartSave();if(CURTAB==='stock'&&$('#stbl'))$('#stbl').querySelectorAll(`[data-add="${CSS.escape(mat)}"]`).forEach(b=>b.outerHTML=cartBtn(mat));}
-function cartBadge(){const b=$('#btnCart');if(!b)return;b.innerHTML=`Carrito<span class="n">${CART.length}</span>`;b.classList.toggle('pri',CART.length>0);}
-const cartRows=()=>CART.map(c=>[c.desc,c.cod||NUEVO,c.um,c.qty]);
-const CART_H=['Material (descripción)','Código SAP','UM','Cantidad'];
-function openCart(){const sh=$('#sheet');sh.setAttribute('aria-label','Carrito de compras');
-  const ums=[...new Set(D.tab.map(t=>t.UM).filter(Boolean))].sort();
-  sh.innerHTML=`<div class="card top"><div><div class="mut" style="font-size:12px">Pedido de materiales</div><div class="lh2">Carrito de compras</div>
-      <div class="mut">${CART.length?`${CART.length} ${CART.length===1?'material':'materiales'} · ${CART.filter(c=>!c.cod).length} por crear en SAP`:'Vacío. Agrega materiales desde «Stock vs mínimo» con el botón +, o aquí abajo.'}</div></div>
+function cartBadge(){const b=$('#btnCart');if(!b)return;b.innerHTML=`Mi RQ<span class="n">${CART.length}</span>`;b.classList.toggle('pri',CART.length>0);}
+const rqTemp=()=>'T'+String(D.meta.temporada||'').replace(/20(\d\d)\/20(\d\d)/,'$1$2');
+const rqName=c=>`RQ_${c}_${(RQ.head.cod||'AGR').toUpperCase()}_REGULAR_WK${RQ.head.wk}_${rqTemp()}.xlsm`;
+const lnKind=l=>l.tipo==='SERVICIO'?'srv':l.cod?'sap':'new';
+/* datos que faltan: claves de campo */
+function rqMiss(l){const m=[],k=lnKind(l);if(!(z(l.qty)>0))m.push('qty');if(!String(l.motivo).trim())m.push('motivo');
+  if(k!=='sap'){if(!String(l.desc).trim())m.push('desc');if(!String(l.um).trim())m.push('um');}
+  if(k==='new'&&!/^https?:\/\/\S+$/i.test(String(l.link).trim()))m.push('link');
+  if(k==='srv'&&!l.srv)m.push('srv');return m;}
+function rqHeadMiss(){const h=RQ.head,m=[];if(!h.sub)m.push('sub');if(!h.area)m.push('area');if(!String(h.sol||'').trim())m.push('sol');if(!(+h.wk>0))m.push('wk');if(!String(h.cod||'').trim())m.push('cod');return m;}
+
+/* ---- panel lateral: Mi RQ ---- */
+function openCart(){const sh=$('#sheet');sh.setAttribute('aria-label','Mi RQ');
+  const nNew=CART.filter(c=>lnKind(c)==='new').length,nSrv=CART.filter(c=>lnKind(c)==='srv').length;
+  sh.innerHTML=`<div class="card top"><div><div class="mut" style="font-size:12px">Requerimiento quincenal · WK${esc(RQ.head.wk)} · ${esc(rqTemp())}</div><div class="lh2">Mi RQ</div>
+      <div class="mut">${CART.length?`${CART.length} ${CART.length===1?'línea':'líneas'}${nNew?` · ${nNew} por crear código`:''}${nSrv?` · ${nSrv} ${nSrv===1?'servicio':'servicios'}`:''}`:'Vacío. Agrega materiales con el botón + en «Almacenes», desde la ficha de un material, la consulta por lista o el buscador de abajo.'}</div></div>
       <span class="shb"><button class="btn2" id="shx" type="button">Cerrar</button></span></div>
-    <div class="card"><h2>Materiales <small>edita la cantidad si hace falta</small></h2><div id="cartList"></div>
-      <div class="cact"><button class="btn2 pri" id="cDl" type="button" ${CART.length?'':'disabled'}>Descargar Excel</button><button class="btn2" id="cCp" type="button" ${CART.length?'':'disabled'}>Copiar tabla</button><button class="btn2" id="cClr" type="button" ${CART.length?'':'disabled'}>Vaciar</button></div></div>
-    <div class="card"><h2>Agregar material con código SAP <small>cualquier material del maestro</small></h2>
-      <input type="search" id="cQ" placeholder="Código o descripción…" style="width:100%"><div id="cRes"></div></div>
-    <div class="card"><h2>Agregar material nuevo <small>sin código SAP · se exporta como «${NUEVO}»</small></h2>
-      <form id="cNew" class="cnew"><label class="w2">Descripción<input id="nD" required maxlength="120" placeholder="Ej.: Válvula de aire 2&quot; doble efecto"></label>
-        <label>UM<input id="nU" required list="umL" placeholder="UN" maxlength="6"><datalist id="umL">${ums.map(u=>`<option value="${esc(u)}">`).join('')}</datalist></label>
-        <label>Cantidad<input id="nQ" type="number" min="0.01" step="any" required value="1"></label>
-        <button class="btn2" type="submit">Agregar</button></form></div>`;
-  const list=()=>{const h=$('#cartList');if(!CART.length){h.innerHTML='<div class="mut">Sin materiales todavía.</div>';return;}
-    h.innerHTML=`<div class="gw" style="max-height:none"><table class="mini cart"><thead><tr><th>Material</th><th>Código SAP</th><th>UM</th><th class="n">Cantidad</th><th></th></tr></thead><tbody>${CART.map((c,i)=>{const t=c.cod&&D.byMat[c.cod];
-      return `<tr><td>${esc(c.desc)}${t?`<div class="mut" style="font-size:11px">${pill(t.Estado)} stock ${num(t.Stock)||0} · sugerido ${num(t.Cant_sugerida_pedir)||0}</div>`:''}${c.cod&&oldStockOf(c.cod).length?`<div class="oldmini">Hay ${esc(num(oldStockOf(c.cod).reduce((a,o)=>a+o.stock,0)))} en el código antiguo ${esc(oldStockOf(c.cod).map(o=>o.old).join(', '))}: retíralo antes de comprar.</div>`:''}</td><td class="code">${c.cod?esc(c.cod):`<span class="og fal">${NUEVO}</span>`}</td><td>${esc(c.um)}</td>
+    <div class="card"><h2>Líneas <small>la cantidad parte de lo sugerido por la app (0 si no hace falta pedir); edítala</small></h2><div id="cartList"></div>
+      <div class="cact"><button class="btn2 pri" id="cGo" type="button" ${CART.length?'':'disabled'}>Completar y exportar RQ →</button><button class="btn2" id="cClr" type="button" ${CART.length?'':'disabled'}>Vaciar</button></div></div>
+    <div class="card"><h2>Agregar material con código SAP</h2><input type="search" id="cQ" placeholder="Código o descripción…" style="width:100%"><div id="cRes"></div></div>
+    <div class="card"><h2>Agregar sin código SAP</h2><div class="cact" style="margin-top:0"><button class="btn2" id="cNew" type="button">+ Material nuevo (crear código)</button><button class="btn2" id="cSrv" type="button">+ Servicio</button></div>
+      <div class="mut" style="margin-top:8px">Las especificaciones, la UM y el link de imagen se completan en el paso siguiente.</div></div>`;
+  const list=()=>{const h=$('#cartList');if(!CART.length){h.innerHTML='<div class="mut">Sin líneas todavía.</div>';return;}
+    h.innerHTML=`<div class="gw" style="max-height:none"><table class="mini cart"><thead><tr><th>Material</th><th>Costo</th><th class="n">Cantidad</th><th></th></tr></thead><tbody>${CART.map((c,i)=>{const t=c.cod&&D.byMat[c.cod];const k=lnKind(c);
+      return `<tr><td>${k==='sap'?`<b class="code">${esc(c.cod)}</b> `:`<span class="og ${k==='srv'?'lib':'fal'}">${k==='srv'?'SERVICIO':NUEVO}</span> `}${esc(c.txt||c.desc||'')}${t?`<div class="mut" style="font-size:11px">${pill(t.Estado)} stock ${num(t.Stock)||0} ${esc(t.UM||'')} · sugerido ${num(t.Cant_sugerida_pedir)||0}</div>`:''}${c.cod&&oldStockOf(c.cod).length?`<div class="oldmini">Hay ${esc(num(oldStockOf(c.cod).reduce((a,o)=>a+o.stock,0)))} en el código antiguo ${esc(oldStockOf(c.cod).map(o=>o.old).join(', '))}: úsalo antes de pedir.</div>`:''}</td>
+      <td><select data-c="${i}" aria-label="Tipo de costo">${['OPEX','CAPEX'].map(x=>`<option ${c.costo===x?'selected':''}>${x}</option>`).join('')}</select></td>
       <td class="n"><input type="number" min="0" step="any" value="${c.qty}" data-q="${i}" aria-label="Cantidad"></td><td><button type="button" class="cx" data-x="${i}" aria-label="Quitar" title="Quitar">×</button></td></tr>`;}).join('')}</tbody></table></div>`;
     h.querySelectorAll('[data-q]').forEach(inp=>inp.onchange=()=>{CART[+inp.dataset.q].qty=Math.max(0,+inp.value||0);cartSave();});
+    h.querySelectorAll('[data-c]').forEach(s=>s.onchange=()=>{CART[+s.dataset.c].costo=s.value;cartSave();});
     h.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{CART.splice(+b.dataset.x,1);cartSave();openCart();});};
   list();
   const res=()=>{const q=$('#cQ').value.trim().toLowerCase();const h=$('#cRes');if(q.length<2){h.innerHTML='';return;}
@@ -1369,15 +1403,133 @@ function openCart(){const sh=$('#sheet');sh.setAttribute('aria-label','Carrito d
     h.innerHTML=r.length?r.map(t=>`<div class="cr"><span><b class="code">${esc(t.Material)}</b> ${esc(t.Descripcion||'')}<br><small class="mut">${pill(t.Estado)} stock ${num(t.Stock)||0} ${esc(t.UM||'')}</small></span>${cartBtn(t.Material)}</div>`).join(''):'<div class="mut" style="padding:6px 0">Sin resultados. Si no existe en SAP, agrégalo como material nuevo.</div>';
     h.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{cartToggle(b.dataset.add);openCart();$('#cQ').value=q;res();$('#cQ').focus();});};
   $('#cQ').oninput=res;
-  $('#cNew').onsubmit=e=>{e.preventDefault();const d=$('#nD').value.trim(),u=$('#nU').value.trim().toUpperCase(),q=+$('#nQ').value;if(!d||!u||!(q>0))return;
-    CART.push({cod:'',desc:d,um:u,qty:q});cartSave();openCart();status('Material nuevo agregado al carrito.');};
-  $('#cDl').onclick=()=>{if(!window.XLSX){status('No cargó el lector de Excel. Revisa tu conexión.',true);return;}
-    const ws=XLSX.utils.aoa_to_sheet([CART_H,...cartRows()]);ws['!cols']=[{wch:48},{wch:16},{wch:8},{wch:12}];ws['!autofilter']={ref:ws['!ref']};
-    const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Carrito');XLSX.writeFile(wb,`Carrito_materiales_${isoD(new Date())}.xlsx`);};
-  $('#cCp').onclick=async()=>{const txt=[CART_H,...cartRows()].map(r=>r.map(v=>typeof v==='number'?String(v).replace('.',','):String(v).replace(/\t|\n/g,' ')).join('\t')).join('\n');
-    try{await navigator.clipboard.writeText(txt);status('Tabla copiada. Pégala en Excel o en un correo.');}catch(err){status('No se pudo copiar; usa «Descargar Excel».',true);}};
-  $('#cClr').onclick=()=>{if(!CART.length)return;CART=[];cartSave();openCart();if(CURTAB==='stock')stockTable();};
+  $('#cNew').onclick=()=>{CART.push(rqNorm({}));cartSave();openRQForm();};
+  $('#cSrv').onclick=()=>{CART.push(rqNorm({tipo:'SERVICIO',um:'UN'}));cartSave();openRQForm();};
+  $('#cGo').onclick=openRQForm;
+  $('#cClr').onclick=()=>{if(!CART.length)return;CART.length=0;cartSave();openCart();if(CURTAB==='stock')stockTable();};
   sh.hidden=false;$('#scrim').hidden=false;$('#shx').onclick=closeSheet;}
+
+/* ---- pantalla completa: Completar RQ ---- */
+const TPL={}; /* formatos cargados: {CAPEX:{buf,name,when,src}, OPEX:…} */
+const tplPath=c=>(location.pathname.includes('/app/')?'../':'')+'data/plantillas/RQ_'+c+'.xlsm';
+async function tplLoad(c){if(TPL[c])return TPL[c];
+  const s=await IDB.get('tpl_'+c);if(s&&s.buf){TPL[c]=s;}
+  try{const r=await fetch(tplPath(c),{cache:'no-cache'});if(r.ok){const lm=r.headers.get('Last-Modified');const buf=await r.arrayBuffer();
+      if(!TPL[c]||TPL[c].src!=='web'||TPL[c].lm!==lm){TPL[c]={buf,name:'RQ_'+c+'.xlsm (publicado)',when:lm?isoD(new Date(lm)):rqToday(),src:'web',lm};}}}catch(e){}
+  return TPL[c]||null;}
+function openRQForm(){closeSheet();let ov=$('#rqfull');if(!ov){ov=document.createElement('div');ov.id='rqfull';ov.className='rqfull';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Completar RQ');document.body.appendChild(ov);}
+  ov.hidden=false;document.body.style.overflow='hidden';rqDraw();
+  ['CAPEX','OPEX'].forEach(c=>tplLoad(c).then(()=>{if(!ov.hidden){rqTplBox();rqCheck();}}));}
+function rqClose(){const ov=$('#rqfull');if(ov)ov.hidden=true;document.body.style.overflow='';cartBadge();if(CURTAB==='stock'&&$('#stbl'))stockTable();}
+function rqDraw(){const ov=$('#rqfull');const h=RQ.head;const hm=rqHeadMiss();const areas=RQL.sub[h.sub]||[];
+  ov.innerHTML=`<div class="rqin">
+    <div class="rqtop"><div><small>REQUERIMIENTO QUINCENAL · FORMATO AD-FO-009</small><b>Completar RQ</b></div><span class="rqst" id="rqst"></span>
+      <button type="button" class="btn2" id="rqback">← Volver</button><button type="button" class="btn2 pri" id="rqexp">Exportar RQ</button></div>
+    <div class="card"><div class="h2s"><h2>Datos del solicitante</h2><span>se guardan en este navegador para tu próximo RQ</span></div>
+      <div class="rqhead">
+      <label>Subgerencia<select id="rh_sub" class="${hm.includes('sub')?'bad':''}">${opts(Object.keys(RQL.sub),h.sub||'','Elegir…')}</select></label>
+      <label>Área<select id="rh_area" class="${hm.includes('area')?'bad':''}" ${h.sub?'':'disabled'}>${opts(areas,h.area||'','Elegir…')}</select></label>
+      <label class="w2">Solicitante (jefe de área)<input id="rh_sol" class="${hm.includes('sol')?'bad':''}" value="${esc(h.sol||'')}" placeholder="Nombre y apellido" maxlength="80"></label>
+      <label>Semana del RQ<input id="rh_wk" type="number" min="1" max="53" class="${hm.includes('wk')?'bad':''}" value="${esc(h.wk||'')}"></label>
+      <label>Código en el nombre<input id="rh_cod" class="${hm.includes('cod')?'bad':''}" value="${esc(h.cod||'')}" maxlength="6" title="Va en el nombre del archivo: AGR = AGRO"></label>
+      <label>Costo por defecto<select id="rh_costo">${opts(['OPEX','CAPEX'],h.costo||'OPEX',null)}</select></label></div></div>
+    <div class="card"><div class="h2s"><h2>Líneas del RQ</h2><span>los campos en rojo son obligatorios · el motivo de uso siempre; descripción, UM y link de imagen cuando es crear código</span></div>
+      <div class="gw rqgw"><table class="rqt"><thead><tr><th>N°</th><th>Costo</th><th>Tipo</th><th>Material</th><th>Descripción / especificación</th><th>UM</th><th class="n">Cantidad</th><th>Complemento</th><th class="n">Stock almacén</th><th>Denominación del servicio</th><th>Motivo de uso / especificación</th><th>Link de imagen referencial</th><th></th></tr></thead>
+      <tbody id="rqtb"></tbody></table></div>
+      <div class="cact"><button class="btn2" id="rqadd" type="button">+ Material con código</button><button class="btn2" id="rqnew" type="button">+ Material nuevo (crear código)</button><button class="btn2" id="rqsrv" type="button">+ Servicio</button></div></div>
+    <div class="g2e"><div class="card"><div class="h2s"><h2>Formatos de RQ</h2><span>la app llena el formato original: protección, listas y fórmulas quedan igual</span></div><div id="rqtpl"></div></div>
+      <div class="card"><div class="h2s"><h2>Qué se va a exportar</h2><span>un archivo por tipo de costo; si todo es OPEX sale solo el de OPEX</span></div><div id="rqout"></div></div></div></div>`;
+  const hs=(k,v)=>{RQ.head[k]=v;if(k==='wk')RQ.head.wkDay=rqToday();cartSave();};
+  $('#rh_sub').onchange=e=>{hs('sub',e.target.value);if(!(RQL.sub[e.target.value]||[]).includes(RQ.head.area))RQ.head.area='';if((RQL.sub[e.target.value]||[]).length===1)RQ.head.area=RQL.sub[e.target.value][0];rqDraw();};
+  $('#rh_area').onchange=e=>{hs('area',e.target.value);rqCheck();};
+  $('#rh_sol').oninput=e=>{hs('sol',e.target.value);rqCheck();};
+  $('#rh_wk').oninput=e=>{hs('wk',e.target.value.replace(/\D/g,''));rqCheck();};
+  $('#rh_cod').oninput=e=>{hs('cod',e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,''));rqCheck();};
+  $('#rh_costo').onchange=e=>hs('costo',e.target.value);
+  $('#rqback').onclick=()=>{rqClose();openCart();};
+  $('#rqadd').onclick=()=>{rqClose();openCart();setTimeout(()=>$('#cQ')&&$('#cQ').focus(),50);};
+  $('#rqnew').onclick=()=>{CART.push(rqNorm({}));cartSave();rqRows();rqCheck();};
+  $('#rqsrv').onclick=()=>{CART.push(rqNorm({tipo:'SERVICIO',um:'UN'}));cartSave();rqRows();rqCheck();};
+  $('#rqexp').onclick=rqExport;
+  rqRows();rqTplBox();rqCheck();}
+function rqRows(){const tb=$('#rqtb');if(!tb)return;
+  tb.innerHTML=CART.length?CART.map((l,i)=>{const k=lnKind(l),t=l.cod&&D.byMat[l.cod],m=rqMiss(l),B=f=>m.includes(f)?'bad':'';
+    const inp=(f,ph,w)=>`<input data-i="${i}" data-f="${f}" class="${B(f)}" value="${esc(l[f]||'')}" placeholder="${esc(ph)}" ${w?`style="min-width:${w}px"`:''}>`;
+    return `<tr data-r="${i}"><td class="n">${i+1}</td>
+      <td><select data-i="${i}" data-f="costo" style="min-width:84px">${['OPEX','CAPEX'].map(x=>`<option ${l.costo===x?'selected':''}>${x}</option>`).join('')}</select></td>
+      <td>${k==='sap'?'COMPRA':`<select data-i="${i}" data-f="tipo" style="min-width:108px">${['COMPRA','SERVICIO'].map(x=>`<option ${l.tipo===x?'selected':''}>${x}</option>`).join('')}</select>`}</td>
+      <td class="rqm">${k==='sap'?`<b class="code">${esc(l.cod)}</b> ${esc(l.txt)}`:k==='srv'?'<span class="og lib">SERVICIO</span>':`<span class="og fal">${NUEVO}</span>`}</td>
+      <td>${inp('desc',k==='sap'?'Opcional: marca o detalle':k==='srv'?'Qué servicio se necesita':'Especificaciones según la nomenclatura',200)}</td>
+      <td>${k==='sap'?esc(l.um):inp('um','UN',56)}</td>
+      <td class="n"><input type="number" min="0" step="any" data-i="${i}" data-f="qty" class="${B('qty')}" value="${esc(l.qty)}" style="width:80px;text-align:right"></td>
+      <td>${inp('comp','Opcional',150)}</td>
+      <td class="n">${k==='sap'?(t?`${num(t.Stock)||0} ${esc(t.UM||'')}<div class="mut" style="font-size:11px">sugerido ${num(t.Cant_sugerida_pedir)||0}</div>`:'—'):''}</td>
+      <td>${k==='srv'?`<select data-i="${i}" data-f="srv" class="${B('srv')}" style="max-width:240px">${opts(RQL.srv,l.srv,'Elegir…')}</select>`:''}</td>
+      <td>${inp('motivo','Para qué se usará',220)}</td>
+      <td>${k==='new'?inp('link','https://…',200):inp('link','Opcional',140)}</td>
+      <td><button type="button" class="cx" data-del="${i}" aria-label="Quitar línea" title="Quitar">×</button></td></tr>`;}).join(''):`<tr><td colspan="13" class="mut" style="padding:12px">Sin líneas. Agrega materiales.</td></tr>`;
+  tb.querySelectorAll('[data-f]').forEach(el=>{const ev=el.tagName==='SELECT'?'onchange':'oninput';el[ev]=()=>{const l=CART[+el.dataset.i],f=el.dataset.f;
+      l[f]=f==='qty'?Math.max(0,+el.value||0):el.value;cartSave();
+      if(f==='tipo'){if(l.tipo==='SERVICIO'&&!l.um)l.um='UN';rqRows();}else{const m=rqMiss(l);el.classList.toggle('bad',m.includes(f));}
+      rqCheck();};});
+  tb.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{CART.splice(+b.dataset.del,1);cartSave();rqRows();rqCheck();});}
+function rqGroups(){const g={};CART.forEach(l=>(g[l.costo]||(g[l.costo]=[])).push(l));return ['CAPEX','OPEX'].filter(c=>g[c]).map(c=>[c,g[c]]);}
+function rqTplBox(){const h=$('#rqtpl');if(!h)return;const need=rqGroups().map(x=>x[0]);
+  h.innerHTML=['CAPEX','OPEX'].map(c=>{const t=TPL[c];return `<div class="rqtp ${t?'ok':need.includes(c)?'no':''}"><span><b>${c}</b><small>${t?`${esc(t.name)} · ${fdate(t.when)}`:need.includes(c)?'falta el formato':'no se necesita en este RQ'}</small></span>
+    <label class="btn2">${t?'Cambiar':'Elegir archivo'}<input type="file" accept=".xlsm,.xlsx" data-tpl="${c}" hidden></label></div>`;}).join('')+
+    `<div class="mut fs12">Usa el formato que llegó en el correo de planificación (RQ_CAPEX_… / RQ_OPEX_…). Queda guardado en este navegador hasta que elijas otro.</div>`;
+  h.querySelectorAll('[data-tpl]').forEach(inp=>inp.onchange=async()=>{const f=inp.files[0];if(!f)return;const c=inp.dataset.tpl;
+    const buf=await f.arrayBuffer();TPL[c]={buf,name:f.name,when:rqToday(),src:'file'};await IDB.set('tpl_'+c,TPL[c]);rqTplBox();rqCheck();});}
+function rqCheck(){const st=$('#rqst'),out=$('#rqout');if(!st)return;const hm=rqHeadMiss();
+  ['sub','area','sol','wk','cod'].forEach(k=>{const e=$('#rh_'+k);if(e)e.classList.toggle('bad',hm.includes(k));});
+  const bad=CART.map((l,i)=>[i,rqMiss(l)]).filter(x=>x[1].length);const G=rqGroups();const noTpl=G.filter(([c])=>!TPL[c]).map(x=>x[0]);
+  const over=G.filter(([c,l])=>l.length>RQCAP[c]);
+  const nF=hm.length+bad.reduce((a,x)=>a+x[1].length,0);
+  st.innerHTML=!CART.length?'Sin líneas':nF?`<b class="r">Faltan ${nF} ${nF===1?'dato':'datos'}</b>${bad.length?` en ${bad.length} ${bad.length===1?'línea':'líneas'}`:''}${hm.length?' y en los datos del solicitante':''}`:noTpl.length?`<b class="r">Falta el formato ${noTpl.join(' y ')}</b>`:'<b class="g">Listo para exportar</b>';
+  const ok=CART.length&&!nF&&!noTpl.length&&!over.length;$('#rqexp').disabled=!ok;
+  if(out)out.innerHTML=G.length?G.map(([c,l])=>{const v=l.reduce((a,x)=>a+z(x.qty)*(x.cod?D.price(x.cod):0),0);
+      return `<div class="rqo"><b>${esc(rqName(c))}</b><span>${l.length} ${l.length===1?'línea':'líneas'} · ${l.filter(x=>lnKind(x)==='new').length} por crear código · ${l.filter(x=>lnKind(x)==='srv').length} servicios${v?` · ≈ ${pen.format(v)} (precio MB52)`:''}${l.length>RQCAP[c]?` · <b class="r">máximo ${RQCAP[c]} líneas</b>`:''}</span></div>`;}).join('')+
+      (CART.some(x=>lnKind(x)==='srv')?'<div class="mut fs12">Las líneas de servicio deben ir con su SOW (alcance del trabajo) adjunto en el correo.</div>':''):'<div class="mut">Sin líneas.</div>';
+  const t=$('#rqtpl');if(t&&noTpl.length)rqTplBox();}
+
+/* ---- llenar el formato original (xlsm) ---- */
+const xEsc=s=>String(s??'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const xUn=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&#(\d+);/g,(m,n)=>String.fromCharCode(+n)).replace(/&amp;/g,'&');
+async function rqSheetPaths(zip){const wb=await zip.file('xl/workbook.xml').async('string');const rel=await zip.file('xl/_rels/workbook.xml.rels').async('string');
+  const rid={};rel.replace(/<Relationship [^>]*?Id="([^"]+)"[^>]*?Target="([^"]+)"/g,(m,i,t)=>{rid[i]=t;});rel.replace(/<Relationship [^>]*?Target="([^"]+)"[^>]*?Id="([^"]+)"/g,(m,t,i)=>{rid[i]=t;});
+  const p={};wb.replace(/<sheet [^>]*?name="([^"]+)"[^>]*?r:id="([^"]+)"/g,(m,n,i)=>{const t=rid[i];if(t)p[xUn(n)]=t.startsWith('/')?t.slice(1):'xl/'+t.replace(/^\.\//,'');});return {wb,p};}
+async function rqFill(buf,lines,c){const zip=await JSZip.loadAsync(buf);const {wb,p}=await rqSheetPaths(zip);
+  const rqP=p['RQ MAT-SERV'],bdP=p['BD CODIGOS'];if(!rqP||!bdP)throw new Error('El archivo elegido no tiene las hojas «RQ MAT-SERV» y «BD CODIGOS»: ¿es el formato de RQ?');
+  /* maestro del formato: código SAP → texto exacto de la lista MATERIAL (columna C de BD CODIGOS) */
+  const ssx=zip.file('xl/sharedStrings.xml')?await zip.file('xl/sharedStrings.xml').async('string'):'';const ss=[];
+  ssx.replace(/<si>([\s\S]*?)<\/si>/g,(m,b)=>{let t='';b.replace(/<t(?: [^>]*)?>([\s\S]*?)<\/t>/g,(q,x)=>{t+=x;});ss.push(xUn(t));});
+  const bd=await zip.file(bdP).async('string');const M={};let crear=NUEVO+'   ';
+  bd.replace(/<row r="(\d+)"[^>]*>([\s\S]*?)<\/row>/g,(m,r,b)=>{const cell=col=>{const x=b.match(new RegExp('<c r="'+col+r+'"([^>]*?)(?:/>|>([\\s\\S]*?)</c>)'));if(!x)return '';const v=(x[2]||'').match(/<v>([\s\S]*?)<\/v>/);const is=(x[2]||'').match(/<t[^>]*>([\s\S]*?)<\/t>/);
+      if(/t="s"/.test(x[1]))return v?ss[+v[1]]:'';return v?xUn(v[1]):is?xUn(is[1]):'';};
+    const d=cell('D');if(!d)return;const cc=cell('C')||(d+'   '+cell('E'));if(d===NUEVO)crear=cc;else M[String(d).trim().toUpperCase()]=cc;});
+  const miss=lines.filter(l=>lnKind(l)==='sap'&&!M[String(l.cod).toUpperCase()]).map(l=>l.cod);
+  if(miss.length)throw new Error(`${miss.length===1?'Este código no está':'Estos códigos no están'} en el maestro del formato ${c}: ${miss.join(', ')}. Pide el formato actualizado a planificación o cámbialos a «crear código».`);
+  const h=RQ.head;const serial=Math.round((Date.UTC(...rqToday().split('-').map((x,i)=>i===1?+x-1:+x))-Date.UTC(1899,11,30))/864e5);
+  const rowData={};lines.forEach((l,i)=>{const k=lnKind(l);rowData[10+i]={A:h.sub,C:l.costo,E:serial,I:h.area,J:k==='srv'?'SERVICIO':'COMPRA',K:k==='sap'?M[String(l.cod).toUpperCase()]:k==='srv'?'SERVICIO':crear,
+    M:l.desc,N:k==='sap'?'':l.um,P:z(l.qty),Q:l.comp,U:k==='srv'?l.srv:'',Y:l.motivo,Z:l.link,AA:h.sol};});
+  let x=await zip.file(rqP).async('string');
+  x=x.replace(/<row r="(\d+)"([^>]*)>([\s\S]*?)<\/row>/g,(m,r,a,b)=>{const d=rowData[r];if(!d)return m;
+    for(const [col,val] of Object.entries(d)){if(val===''||val==null)continue;const ref=col+r;const re=new RegExp('<c r="'+ref+'"([^>]*?)(?:/>|>[\\s\\S]*?</c>)');
+      const num=typeof val==='number';const cellX=at=>{at=at.replace(/\s+t="[^"]*"/,'');return num?`<c r="${ref}"${at}><v>${val}</v></c>`:`<c r="${ref}"${at} t="inlineStr"><is><t xml:space="preserve">${xEsc(val)}</t></is></c>`;};
+      if(re.test(b))b=b.replace(re,(q,at)=>cellX(at.replace(/\/$/,'')));else throw new Error('No encontré la celda '+ref+' en el formato.');}
+    return `<row r="${r}"${a}>${b}</row>`;});
+  zip.file(rqP,x);
+  zip.file('xl/workbook.xml',wb.replace(/<calcPr([^>]*?)\/>/,(m,a)=>`<calcPr${a.replace(/\s*fullCalcOnLoad="[^"]*"/,'')} fullCalcOnLoad="1"/>`));
+  for(const f of Object.keys(zip.files).filter(n=>/^xl\/pivotCache\/pivotCacheDefinition\d+\.xml$/.test(n))){const s=await zip.file(f).async('string');if(!/refreshOnLoad=/.test(s))zip.file(f,s.replace(/<pivotCacheDefinition /,'<pivotCacheDefinition refreshOnLoad="1" '));}
+  return zip.generateAsync({type:'blob',compression:'DEFLATE',mimeType:'application/vnd.ms-excel.sheet.macroEnabled.12'});}
+async function rqExport(){const b=$('#rqexp');if(!window.JSZip){status('No cargó el componente para armar el Excel. Revisa tu conexión y vuelve a intentar.',true);return;}
+  b.disabled=true;const old=b.textContent;b.textContent='Armando…';const done=[];
+  try{for(const [c,l] of rqGroups()){const blob=await rqFill(TPL[c].buf,l,c);const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=rqName(c);document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);done.push(rqName(c));}
+    rqCheck();$('#rqst').innerHTML=`<b class="g">Exportado: ${done.map(esc).join(' y ')}</b>`;
+    status(`RQ exportado (${done.join(' y ')}). Respóndelo al correo de planificación con ${done.length===1?'el archivo adjunto':'los dos archivos adjuntos'}${CART.some(x=>lnKind(x)==='srv')?' y el SOW de cada servicio':''}.`);}
+  catch(err){rqCheck();$('#rqst').innerHTML=`<b class="r">${esc(err.message||String(err))}</b>`;}
+  finally{b.textContent=old;}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#rqfull')&&!$('#rqfull').hidden)rqClose();});
 
 
 /* ================= CÓDIGOS ANTIGUOS ================= */
@@ -1497,7 +1649,7 @@ function listaRes(){const host=$('#rres');const list=parseLista(RF.txt);if(!list
       ${K('Por llegar (OC liberadas)',pen.format(sum('porLlegarV')),`${nf0.format(ok.filter(i=>i.porLlegar>0).length)} materiales · ${nf0.format(new Set(R.ped.filter(p=>p.Estado_lib!=='Por liberar').map(p=>ocK(p.OC))).size)} OC`,'--pen')}
       ${hasP?K('Presupuesto consumido',pct(ok.filter(i=>i.pres!=null).reduce((s,i)=>s+z(i.cons),0),ok.reduce((s,i)=>s+z(i.pres),0)),`en cantidad · ${nf0.format(ok.filter(i=>i.saldo!=null&&i.saldo<0).length)} materiales ya pasaron su presupuesto`,'--ad'):K('SOLPED sin OC',nf0.format(ok.filter(i=>i.sinOC>0).length),'materiales con SOLPED pendiente de OC','--ad')}</div>
       ${no.length?`<div class="rno"><b>No encontrados (${no.length}):</b> ${no.map(i=>`<span class="code">${esc(i.cod)}</span>`).join(' ')} <span class="mut">· revisa el código; puede no tener stock, consumo ni pedidos en los datos.</span></div>`:''}
-      <div class="ract noprint"><button type="button" class="btn2" id="rxl">Descargar Excel</button><button type="button" class="btn2" id="rpr">Imprimir / PDF</button></div>`)+
+      <div class="ract noprint"><button type="button" class="btn2" id="rxl">Descargar Excel</button><button type="button" class="btn2" id="rpr">Imprimir / PDF</button><button type="button" class="btn2" id="rrq">Agregar a mi RQ</button></div>`)+
     `<div class="card"><div class="h2s"><h2>Materiales consultados</h2><span>toca un material para ver su ficha</span></div><div id="rtbl"></div></div>
     <div class="g2e"><div class="card"><div class="h2s"><h2>Gasto semanal del grupo</h2><span>S/ por semana · ${esc(perTxt())}</span></div>${wk.length?columns(wk,{label:'Gasto semanal',W:640,H:220}):'<div class="mut">Sin consumos en el período.</div>'}</div>
       <div class="card"><div class="h2s"><h2>Gasto por material</h2><span>top ${top.length} del período</span></div>${top.length?hbars(top.map(i=>({n:i.desc||i.cod,v:i.gasto,key:i.cod,tip:`${esc(i.cod)} · ${esc(i.desc)}<br>${pen.format(i.gasto)} · ${pct(i.gasto,sum('gasto'))}`})),{click:1,fmt:x=>pen.format(x)}):'<div class="mut">Sin consumos en el período.</div>'}</div></div>
@@ -1518,6 +1670,7 @@ function listaRes(){const host=$('#rres');const list=parseLista(RF.txt);if(!list
     pedL,{sort:{k:'Dias_OC',d:'desc'},limit:500,unit:'posiciones de OC',fix:1});
   host.querySelectorAll('.hb .r[data-key]').forEach(r=>r.onclick=()=>D.byMat[r.dataset.key]&&openSheet(r.dataset.key));
   $('#rpr').onclick=()=>window.print();
+  $('#rrq').onclick=()=>{let n=0;ok.forEach(i=>{if(cartAdd(i.cod))n++;});cartSave();status(n?`${n} ${n===1?'material agregado':'materiales agregados'} a tu RQ. Ábrelo con «Mi RQ» arriba a la derecha.`:'Esos materiales ya estaban en tu RQ.');};
   $('#rxl').onclick=()=>{const H=['Material','Códigos pegados','Descripción','UM','Stock','Stock por almacén','Valor stock (S/)','Consumo período','Gasto período (S/)',...(hasP?['Presupuesto','Saldo presupuesto','Stock − presupuesto']:[]),'SOLPED sin OC','Por llegar (OC liberadas)','En OC por liberar','Último consumo','Estado'];
     const rows=I.map(i=>[i.cod,i.ins.join(', '),i.desc,i.um,i.stock,i.alm.map(([n,q])=>n+' '+q).join(' · '),i.valor,i.cons,i.gasto,...(hasP?[i.pres,i.saldo,i.dif]:[]),i.sinOC,i.porLlegar,i.porLib,i.ult,i.known?i.estado:'No encontrado']);
     const mv=[['Fecha','Material','Descripción','Mov.','Cantidad','UM','Importe (S/)','Almacén','Receptor','Referencia','Documento material'],...R.rows.map(m=>[m['Fe.contabilización'],m.Material,m['Texto breve de material'],m['Clase de movimiento'],m['Ctd.en UM entrada'],m['Un.medida de entrada'],m['Impte.mon.local'],almName(m['Almacén']),m['Dest.mercancía'],m.Referencia,m['Documento material']])];
