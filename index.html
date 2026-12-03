@@ -1431,10 +1431,11 @@ function openCart(){const sh=$('#sheet');sh.setAttribute('aria-label','Mi RQ');
 /* ---- pantalla completa: Completar RQ ---- */
 const TPL={}; /* formatos cargados: {CAPEX:{buf,name,when,src}, OPEX:…} */
 const tplPath=c=>(location.pathname.includes('/app/')?'../':'')+'data/plantillas/RQ_'+c+'.xlsm';
-async function tplLoad(c){if(TPL[c])return TPL[c];
-  const s=await IDB.get('tpl_'+c);if(s&&s.buf){TPL[c]=s;}
+const rqAdmin=()=>!!(typeof USER!=='undefined'&&USER&&USER.admin);
+async function tplLoad(c){if(TPL[c]&&(TPL[c].src==='web'||rqAdmin()))return TPL[c];
+  const s=await IDB.get('tpl_'+c);if(s&&s.buf&&(s.src==='web'||rqAdmin())){TPL[c]=s;}
   try{const r=await fetch(tplPath(c),{cache:'no-cache'});if(r.ok){const lm=r.headers.get('Last-Modified');const buf=await r.arrayBuffer();
-      if(!TPL[c]||TPL[c].src!=='web'||TPL[c].lm!==lm){TPL[c]={buf,name:'RQ_'+c+'.xlsm (publicado)',when:lm?isoD(new Date(lm)):rqToday(),src:'web',lm};}}}catch(e){}
+      if(!TPL[c]||TPL[c].src!=='web'||TPL[c].lm!==lm){if(!(TPL[c]&&TPL[c].src==='file'&&rqAdmin())){TPL[c]={buf,name:'RQ_'+c+'.xlsm',when:lm?isoD(new Date(lm)):rqToday(),src:'web',lm};IDB.set('tpl_'+c,TPL[c]);}}}}catch(e){}
   return TPL[c]||null;}
 function openRQForm(){closeSheet();let ov=$('#rqfull');if(!ov){ov=document.createElement('div');ov.id='rqfull';ov.className='rqfull';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Completar RQ');document.body.appendChild(ov);}
   ov.hidden=false;document.body.style.overflow='hidden';rqDraw();
@@ -1456,8 +1457,8 @@ function rqDraw(){const ov=$('#rqfull');const h=RQ.head;const hm=rqHeadMiss();co
       <div class="gw rqgw"><table class="rqt"><thead><tr><th>N°</th><th>Costo</th><th>Tipo</th><th>Material</th><th>Descripción / especificación</th><th>UM</th><th class="n">Cantidad</th><th>Complemento</th><th class="n">Stock almacén</th><th>Denominación del servicio</th><th>Motivo de uso / especificación</th><th>Link de imagen referencial</th><th></th></tr></thead>
       <tbody id="rqtb"></tbody></table></div>
       <div class="cact"><button class="btn2" id="rqadd" type="button">+ Material con código</button><button class="btn2" id="rqnew" type="button">+ Material nuevo (crear código)</button><button class="btn2" id="rqsrv" type="button">+ Servicio</button></div></div>
-    <div class="g2e"><div class="card"><div class="h2s"><h2>Formatos de RQ</h2><span>la app llena el formato original: protección, listas y fórmulas quedan igual</span></div><div id="rqtpl"></div></div>
-      <div class="card"><div class="h2s"><h2>Qué se va a exportar</h2><span>un archivo por tipo de costo; si todo es OPEX sale solo el de OPEX</span></div><div id="rqout"></div></div></div><div class="card" id="rqmail"></div></div>`;
+    ${rqAdmin()?`<div class="g2e"><div class="card"><div class="h2s"><h2>Formatos de RQ de la semana</h2><span>solo lo ves tú (planificación) · los jefes de área usan el formato publicado</span></div><div id="rqtpl"></div></div>`:'<div>'}
+      <div class="card"><div class="h2s"><h2>Qué se va a exportar</h2><span>en el formato oficial de planificación · un archivo por tipo de costo; si todo es OPEX sale solo el de OPEX</span></div><div id="rqout"></div></div></div><div class="card" id="rqmail"></div></div>`;
   const hs=(k,v)=>{RQ.head[k]=v;if(k==='wk')RQ.head.wkDay=rqToday();cartSave();};
   $('#rh_sub').onchange=e=>{hs('sub',e.target.value);if(!(RQL.sub[e.target.value]||[]).includes(RQ.head.area))RQ.head.area='';if((RQL.sub[e.target.value]||[]).length===1)RQ.head.area=RQL.sub[e.target.value][0];rqDraw();};
   $('#rh_area').onchange=e=>{hs('area',e.target.value);rqCheck();};
@@ -1494,9 +1495,9 @@ function rqRows(){const tb=$('#rqtb');if(!tb)return;
   tb.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{CART.splice(+b.dataset.del,1);cartSave();rqRows();rqCheck();});}
 function rqGroups(){const g={};CART.forEach(l=>(g[l.costo]||(g[l.costo]=[])).push(l));return ['CAPEX','OPEX'].filter(c=>g[c]).map(c=>[c,g[c]]);}
 function rqTplBox(){const h=$('#rqtpl');if(!h)return;const need=rqGroups().map(x=>x[0]);
-  h.innerHTML=['CAPEX','OPEX'].map(c=>{const t=TPL[c];return `<div class="rqtp ${t?'ok':need.includes(c)?'no':''}"><span><b>${c}</b><small>${t?`${esc(t.name)} · ${fdate(t.when)}`:need.includes(c)?'falta el formato':'no se necesita en este RQ'}</small></span>
-    <label class="btn2">${t?'Cambiar':'Elegir archivo'}<input type="file" accept=".xlsm,.xlsx" data-tpl="${c}" hidden></label></div>`;}).join('')+
-    `<div class="mut fs12">Usa el formato que llegó en el correo de planificación (RQ_CAPEX_… / RQ_OPEX_…). Queda guardado en este navegador hasta que elijas otro.</div>`;
+  h.innerHTML=['CAPEX','OPEX'].map(c=>{const t=TPL[c];return `<div class="rqtp ${t?'ok':need.includes(c)?'no':''}"><span><b>${c}</b><small>${t?(t.src==='web'?`publicado para todos · ${fdate(t.when)}`:`prueba local: ${esc(t.name)} · no publicado`):'aún no publicado: los jefes no pueden exportar '+c}</small></span>
+    <label class="btn2" title="Solo para probar en este navegador; no lo publica">Probar con archivo<input type="file" accept=".xlsm,.xlsx" data-tpl="${c}" hidden></label></div>`;}).join('')+
+    `<div class="mut fs12"><b>Publicar los de la semana:</b> guarda los dos formatos del correo en <b>02_MAESTRO\\FORMATOS_RQ</b> y ejecuta <b>PUBLICAR_FORMATOS_RQ.bat</b>. En unos minutos todos los jefes exportan con el formato nuevo.</div>`;
   h.querySelectorAll('[data-tpl]').forEach(inp=>inp.onchange=async()=>{const f=inp.files[0];if(!f)return;const c=inp.dataset.tpl;
     const buf=await f.arrayBuffer();TPL[c]={buf,name:f.name,when:rqToday(),src:'file'};await IDB.set('tpl_'+c,TPL[c]);rqTplBox();rqCheck();});}
 function rqCheck(){const st=$('#rqst'),out=$('#rqout');if(!st)return;const hm=rqHeadMiss();
@@ -1504,10 +1505,10 @@ function rqCheck(){const st=$('#rqst'),out=$('#rqout');if(!st)return;const hm=rq
   const bad=CART.map((l,i)=>[i,rqMiss(l)]).filter(x=>x[1].length);const G=rqGroups();const noTpl=G.filter(([c])=>!TPL[c]).map(x=>x[0]);
   const over=G.filter(([c,l])=>l.length>RQCAP[c]);
   const nF=hm.length+bad.reduce((a,x)=>a+x[1].length,0);
-  st.innerHTML=!CART.length?'Sin líneas':nF?`<b class="r">Faltan ${nF} ${nF===1?'dato':'datos'}</b>${bad.length?` en ${bad.length} ${bad.length===1?'línea':'líneas'}`:''}${hm.length?' y en los datos del solicitante':''}`:noTpl.length?`<b class="r">Falta el formato ${noTpl.join(' y ')}</b>`:'<b class="g">Listo para exportar</b>';
+  st.innerHTML=!CART.length?'Sin líneas':nF?`<b class="r">Faltan ${nF} ${nF===1?'dato':'datos'}</b>${bad.length?` en ${bad.length} ${bad.length===1?'línea':'líneas'}`:''}${hm.length?' y en los datos del solicitante':''}`:noTpl.length?`<b class="r">${rqAdmin()?'Falta publicar el formato '+noTpl.join(' y '):'Planificación aún no publica el formato '+noTpl.join(' y ')}</b>`:'<b class="g">Listo para exportar</b>';
   const ok=CART.length&&!nF&&!noTpl.length&&!over.length;$('#rqexp').disabled=!ok;
   if(out)out.innerHTML=G.length?G.map(([c,l])=>{const v=l.reduce((a,x)=>a+z(x.qty)*(x.cod?D.price(x.cod):0),0);
-      return `<div class="rqo"><b>${esc(rqName(c))}</b><span>${l.length} ${l.length===1?'línea':'líneas'} · ${l.filter(x=>lnKind(x)==='new').length} por crear código · ${l.filter(x=>lnKind(x)==='srv').length} servicios${v?` · ≈ ${pen.format(v)} (precio MB52)`:''}${l.length>RQCAP[c]?` · <b class="r">máximo ${RQCAP[c]} líneas</b>`:''}</span></div>`;}).join('')+
+      return `<div class="rqo"><b>${esc(rqName(c))}</b><span>${TPL[c]?`formato del ${fdate(TPL[c].when)} · `:'<b class="r">formato aún no publicado</b> · '}${l.length} ${l.length===1?'línea':'líneas'} · ${l.filter(x=>lnKind(x)==='new').length} por crear código · ${l.filter(x=>lnKind(x)==='srv').length} servicios${v?` · ≈ ${pen.format(v)} (precio MB52)`:''}${l.length>RQCAP[c]?` · <b class="r">máximo ${RQCAP[c]} líneas</b>`:''}</span></div>`;}).join('')+
       (CART.some(x=>lnKind(x)==='srv')?'<div class="mut fs12">Las líneas de servicio deben ir con su SOW (alcance del trabajo) adjunto en el correo.</div>':''):'<div class="mut">Sin líneas.</div>';
   const t=$('#rqtpl');if(t&&noTpl.length)rqTplBox();rqMail();}
 
